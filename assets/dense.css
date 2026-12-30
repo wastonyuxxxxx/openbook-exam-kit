@@ -1,0 +1,32 @@
+/* Base style for the dense, four-column A4 profile. Override variables on body. */
+@page { size:A4 landscape; margin:0 }
+@font-face{font-family:SheetSC;src:local("PingFangSC-Light"),local("PingFang SC Light");font-weight:300}
+@font-face{font-family:SheetSC;src:local("PingFangSC-Regular"),local("PingFang SC Regular");font-weight:400}
+@font-face{font-family:SheetSC;src:local("PingFangSC-Semibold"),local("PingFang SC Semibold");font-weight:700}
+:root {
+  --paper-w:296.8mm; --paper-h:209.8mm;
+  --edge-y:4mm; --edge-x:5.3mm; --gutter:3.2mm;
+  --size:8.6pt; --leading:10.78125pt;
+  --bar:#193953; --term:#005fbd; --shade:#bfd9f2;
+  --cols:repeat(4,minmax(0,1fr));
+}
+* { box-sizing:border-box; text-autospace:no-autospace; word-spacing:0; text-indent:0 }
+html,body,.sheet,.col,h2,p,figure,figcaption { background:transparent; padding:0; margin:0 }
+body { color:#000; font:300 var(--size)/var(--leading) Arial,SheetSC,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+  font-synthesis:none; print-color-adjust:exact; -webkit-print-color-adjust:exact }
+.sheet { width:var(--paper-w); height:var(--paper-h); padding:var(--edge-y) var(--edge-x);
+  display:grid; grid-template-columns:var(--cols); grid-template-rows:minmax(0,1fr);
+  column-gap:var(--gutter); break-after:page }
+.sheet:last-child { break-after:auto }
+.col { min-width:0; min-height:0; line-break:strict; overflow-wrap:break-word; text-wrap:pretty; font-variant-numeric:tabular-nums }
+h2,p,figcaption { font-size:inherit; line-height:inherit; text-align:left }
+h2 { font-weight:700; color:#fff; background:var(--bar); white-space:nowrap }
+b { color:var(--term); font-weight:700; white-space:nowrap }
+.formula { color:#000; font-weight:400; background:var(--shade) }
+.formula b { color:#004f9d }
+h2,p.formula { margin-inline:-.13em; padding-inline:.13em }
+sub,sup { font-size:.855em; line-height:0; white-space:nowrap }
+sub { vertical-align:-.2em }
+sup { vertical-align:.39em }
+.keep { white-space:nowrap }
+figure img { display:block; max-width:100%; height:auto; margin-inline:auto }
