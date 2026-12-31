@@ -61,20 +61,20 @@
 
 ## 安装
 
-保留原 GitHub 仓库地址，技能名和本地安装目录已改为 `openbook-exam-kit`。旧版用户请先保存本地改动，更新已有克隆后将技能目录改为新名称，避免同时加载两份。
+GitHub 仓库、技能和本地安装目录统一使用 `openbook-exam-kit`。旧版用户请先保存本地改动，更新已有克隆后将技能目录改为新名称，避免同时加载两份。
 
 **Windows PowerShell**
 
 ```powershell
 New-Item -ItemType Directory -Force "$HOME/.codex/skills" | Out-Null
-git clone https://github.com/wastonyuxxxxx/biz-cheatsheet-creator.git "$HOME/.codex/skills/openbook-exam-kit"
+git clone https://github.com/wastonyuxxxxx/openbook-exam-kit.git "$HOME/.codex/skills/openbook-exam-kit"
 ```
 
 **macOS / Linux**
 
 ```bash
 mkdir -p "$HOME/.codex/skills"
-git clone https://github.com/wastonyuxxxxx/biz-cheatsheet-creator.git "$HOME/.codex/skills/openbook-exam-kit"
+git clone https://github.com/wastonyuxxxxx/openbook-exam-kit.git "$HOME/.codex/skills/openbook-exam-kit"
 ```
 
 使用有仓库读取权限的 Git 账号。安装后在新的 Codex 会话中输入 `$openbook-exam-kit`。
