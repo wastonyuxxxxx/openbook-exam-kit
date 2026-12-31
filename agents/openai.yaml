@@ -1,4 +1,5 @@
 interface:
-  display_name: "biz-cheatsheet-creator"
-  short_description: "把课程材料浓缩为能在考试中直接查用的 A4 双面 cheatsheet"
-  default_prompt: "用 $biz-cheatsheet-creator 制作 cheatsheet。先在指定范围内盘点本地、云盘和同课对话中的可用资料，去重后概括缺口。询问资料补充时在题干内列明已找到的类别、数量和关键缺口，与其余问题同框。核对考试限制和可查材料，不例行询问复习进度。已有课件或默认值不代表这些都已明确。遇到影响成品且需要我判断的未知项，主动调用一次原生提问框集中问，不重复已知项。没有实质问题直接做。默认一张A4正反面，按本课选材，参考样张排版，用 build_sheet.py 构建，失败修稿，验题后用 --publish 交一份PDF。"
+  display_name: "开卷考试材料"
+  short_description: "制作限页 cheatsheet、教材或开卷材料索引、完整开卷合订本"
+  default_prompt: "使用 $openbook-exam-kit，先问我需要 cheatsheet、索引还是开卷合订材料。"
+

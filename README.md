@@ -1,71 +1,111 @@
-# biz-cheatsheet-creator
+# OpenBook Exam Kit
 
-把商科课件、课堂笔记、作业和真题浓缩成一份考场上能直接查用的 **cheatsheet**。这是一个面向 Codex 的技能，默认交付一张横向 A4 双面 PDF。
+`$openbook-exam-kit` 是一个给 Codex 用的开卷考试资料制作技能。它能把一门课的资料压缩成限页 **cheatsheet**，给已有教材或讲义编一份**独立索引**，也能将分散的课件和案例排成可直接打印的**开卷合订本**。
 
-选材时先问一句：**删掉这句话，拿到题的人会在哪一步卡住？** 如果读者能找到公式，却不知道该取哪一列数，有限的空间就应该优先留给取数规则。
+## 我该选哪一种？
 
-[快速开始](#快速开始) · [安装](#安装) · [选材原则](#选材原则) · [制作与验证](#制作与验证) · [常见问题](#常见问题)
+| 你的情况 | 选择 | 提供什么 | 拿到什么 |
+| --- | --- | --- | --- |
+| 只允许带一两张纸，需要把关键知识写全 | Cheatsheet | 课件、笔记、习题或真题，以及纸张数和单双面要求 | 限页 PDF，保留定义、公式、取数方法、适用条件和案例分析依据 |
+| 可以带教材，想按概念快速翻到原文 | 索引 → 教材 | 本次使用的教材版本，最好有可核对书页的 PDF | 按拼音和字母排序的关键词、概念与书页，只取自该版教材 |
+| 已经打印了讲义或合订本，翻找太慢 | 索引 → 开卷材料 | 与手头纸本一致的 PDF，或多份原文件 | 可单独打印的章节目录与关键词索引，沿用原页码，无需重印正文 |
+| 允许带完整课件，文件分散、版本混杂 | 开卷合订材料 | 课件、讲义、案例、习题、解答及有用的补充资料 | 一份含目录、索引、章节页脚和连续页码的合订 PDF |
 
-## 成品预览
+**只有 cheatsheet 默认需要确认篇幅。** 索引根据词条量和可读性自然分页。合订本优先收齐有独立价值的材料，默认不限制张数。实际可带的资料以课程规定为准。
 
-![横向 A4 单面样张，四栏连续正文，深蓝标题、蓝色术语和浅蓝公式](assets/dense-reference.png)
+## 直接这样用
 
-*成品的一面。点击图片可放大。样张仅供参考排版，新课程的知识和考试范围从本次材料重新提取。*
+在 Codex 中附上文件、指定本机课程目录或提供可访问的云盘链接。只输入 `$openbook-exam-kit` 时，技能会先问你要制作哪种资料。已经明确的要求会直接沿用。
 
-## 快速开始
-
-已安装技能时，在 Codex 中附上资料、指向本地文件夹，或提供可访问的 Google Drive 链接，然后输入：
+**限页浓缩**
 
 ```text
-用 $biz-cheatsheet-creator 根据这个文件夹做一份 cheatsheet。
-老师允许一张 A4 双面打印。我还没系统复习，英文缩写请保留并就地标中文。
-以本学期课件为准，结合往年题检查有没有漏掉关键步骤。
+用 $openbook-exam-kit 把这门课做成一张 A4 双面的 cheatsheet。
+保留老师使用的英文缩写和中文解释，结合习题检查计算步骤和容易混淆的条件。
 ```
 
-只想检查或修改现有文件，也可以直接说：
+**给教材做索引**
 
-- **查漏**　「用附件里的试卷逐小问检查这份 PDF。标出在哪一面、哪一栏，区分能直接作答、缺条件和完全缺失。先别改文件。」
-- **修订**　「把缺失的判断条件补回对应知识块，告诉我挤掉了什么。」
-- **改善打印**　「黑字印出来太粗，浅蓝底纹看不清。只改排版，核对文字和公式有没有变化。」
+```text
+用 $openbook-exam-kit 只给这版教材做概念索引。书前有封面和前言，
+请核对正文印刷页码，不要混入讲义或其他版本的内容。
+```
 
-### 需要提供哪些信息？
+**给已有资料做索引**
 
-先给能定位到课程的材料即可。若有本次考试通知、老师划定的范围、打印限制或题型分值，建议一起提供。**一张 A4 双面是制作默认值，是否允许带入以本次考试规定为准。**
+```text
+用 $openbook-exam-kit 给这份已经打印好的合订本做独立索引。
+沿用现有章节和页码，按拼音和字母排序，只交付索引 PDF。
+```
 
-技能先在指定范围内盘点可访问的资料，合并重复件，配对题目和答案。需要补充时，提问框会列出已找到的材料种类、数量和关键缺口。影响制作的未知项集中问一次，已知项跳过。无需自己挑选章节和公式。
+**从零制作合订本**
+
+```text
+用 $openbook-exam-kit 把文件夹里的课件、案例和讲义按课程顺序合订。
+核对新旧版本，保留各自独有内容。结合课堂转写挑选索引词，输出可双面打印的 PDF。
+```
+
+还可以只查漏、定位或局部修订。例如「用附件里的题目检查现有 cheatsheet，逐问标出在哪一面、哪一栏，哪些条件还缺，先别改稿。」
+
+## 页码怎样对应？
+
+- **教材**优先使用书上印刷的页码，核对封面、前言和插页造成的偏移。无法核实时明确标注 PDF 物理页码。
+- **独立资料索引**沿用原 PDF 的物理页码，从 1 开始。多文件用文件编号区分，单本直接显示页码。单独打印的索引不改变原书分页。
+- **新合订本**按最终打印页定位。横向课件通常每面四张，竖向讲义通常每面两张。目录增页或拼版调整时，重新计算所有定位。
+
+## Cheatsheet 样张
+
+![横向 A4 四栏速查表，深蓝标题、蓝色术语和浅蓝公式](assets/dense-reference.png)
+
+样张仅展示排版。每次从本课资料重新确定知识范围，先完成内容初稿再参照样张排版。课件、转写、试题、答案和制作底稿保留在对应课程工作区。
 
 ## 安装
 
-以下命令适用于 macOS 或 Linux。克隆私有仓库需要当前 Git 账号有读取权限。若本地已安装同名技能，请先保存本地修改，避免覆盖。
+保留原 GitHub 仓库地址，技能名和本地安装目录已改为 `openbook-exam-kit`。旧版用户请先保存本地改动，更新已有克隆后将技能目录改为新名称，避免同时加载两份。
+
+**Windows PowerShell**
+
+```powershell
+New-Item -ItemType Directory -Force "$HOME/.codex/skills" | Out-Null
+git clone https://github.com/wastonyuxxxxx/biz-cheatsheet-creator.git "$HOME/.codex/skills/openbook-exam-kit"
+```
+
+**macOS / Linux**
 
 ```bash
 mkdir -p "$HOME/.codex/skills"
-git clone https://github.com/wastonyuxxxxx/biz-cheatsheet-creator.git \
-  "$HOME/.codex/skills/biz-cheatsheet-creator"
+git clone https://github.com/wastonyuxxxxx/biz-cheatsheet-creator.git "$HOME/.codex/skills/openbook-exam-kit"
 ```
 
-在新的 Codex 会话里输入 `$biz-cheatsheet-creator` 调用。若使用自定义技能目录，请调整安装路径。
+使用有仓库读取权限的 Git 账号。安装后在新的 Codex 会话中输入 `$openbook-exam-kit`。
 
-<details>
-<summary><strong>本地生成 PDF 所需环境</strong></summary>
+### 本地 PDF 环境
 
-需要 Python 3、Node.js、Playwright、Chrome 或 Chromium，以及支持中文的字体。已有可用依赖时可直接使用。以下示例把依赖装在技能目录外：
+- **索引与合订本**需要 Python 3.10+ 和 PyMuPDF。默认使用 Windows 的宋体与 Calibri，其他系统请在[清单](references/manifest.md)中指定可用字体文件。PPT 请先用演示软件保留版式导出为 PDF。
+- **Cheatsheet** 需要 Python、pypdf、pypdfium2、Pillow、Node.js、Playwright、Chrome 或 Chromium，以及中文字体。
 
-```bash
-ENV_DIR="$HOME/.local/share/biz-cheatsheet-creator"
-python3 -m venv "$ENV_DIR/venv"
-source "$ENV_DIR/venv/bin/activate"
-python -m pip install pypdf pypdfium2 Pillow
-npm install --prefix "$ENV_DIR" playwright
-export NODE_PATH="$ENV_DIR/node_modules"
-"$ENV_DIR/node_modules/.bin/playwright" install chromium
+在准备运行脚本的 Python 环境里按需安装依赖。以下命令适用于安装全部功能的情况。
+
+```sh
+python -m pip install pymupdf pypdf pypdfium2 Pillow
+npm install --prefix "$HOME/.cache/openbook-exam-kit" playwright
 ```
 
-确保执行脚本的进程也能使用上述 Python 环境和 `NODE_PATH`。已安装 Chrome 时可省略最后一行，必要时将 `CHROME_PATH` 指向浏览器可执行文件。中文排版优先使用苹方，也可用 Noto Sans CJK SC。换字体后应重新检查断行。
+将 `NODE_PATH` 设为上述安装目录下的 `node_modules`。设置 `CHROME_PATH` 指向本机浏览器，或用该目录下的 Playwright 安装 Chromium。Windows 设置示例见[环境与清单](references/manifest.md)。
 
-</details>
+### 手动生成索引与合订本
 
-## 选材原则
+在仓库根目录按[清单格式](references/manifest.md)准备来源、词条和原页码。以下命令是三种独立用法，各自使用对应的清单。
+
+```sh
+python scripts/build_print_pdf.py textbook.json --textbook-index --output "教材索引.pdf"
+python scripts/build_print_pdf.py materials.json --index-only --output "资料索引.pdf"
+python scripts/build_print_pdf.py materials.json --output "开卷合订本.pdf"
+```
+
+加 `--plan` 可先核对预计页数和纸张数。脚本负责排版和页码映射，选词、版本判断和出处复核由 Codex 结合本课资料完成。
+
+## Cheatsheet 选材与验证
 
 | 题目要求 | 纸上保留什么 | 怎样检查 |
 | --- | --- | --- |
@@ -76,7 +116,7 @@ export NODE_PATH="$ENV_DIR/node_modules"
 
 保留教师使用的术语和英文缩写，紧邻简短中文释义。易错条件放回对应知识块。默认省去完整例题、孤立答案、学习提醒和已经掌握的常识。能多放几行时，优先补足会改变答案的条件和推理。
 
-## 制作与验证
+### 从选材到发布
 
 1. **盘点资料**　区分当次要求、官方课件、往年题和个人整理。无法访问的文件单独标明。
 2. **按题选材**　按小问记录来源、必要步骤和取舍理由。长课程逐份整理，保留可复用的底稿。
@@ -94,7 +134,7 @@ export NODE_PATH="$ENV_DIR/node_modules"
 常规使用时由 Codex 完成这些步骤。手动运行前，先按照[短稿语法](references/print.md)和[选材清单格式](references/content-check.md)准备 `sheet.txt`、`selection.tsv`。脚本接收整理后的稿件，不能直接输入整门课的课件目录。
 
 ```bash
-SKILL="$HOME/.codex/skills/biz-cheatsheet-creator"
+SKILL="$HOME/.codex/skills/openbook-exam-kit"
 WORK="$PWD"
 python "$SKILL/scripts/build_sheet.py" "$WORK/sheet.txt" "$WORK/proof" \
   --plan "$WORK/selection.tsv"
@@ -128,4 +168,4 @@ python "$SKILL/scripts/build_sheet.py" "$RUN" "$WORK/proof" \
 
 ## 进一步阅读
 
-[技能入口](SKILL.md) · [资料搜集](references/course.md) · [提问与决策](references/decisions.md) · [选材与压缩](references/selection.md) · [按题验收](references/exam-checks.md) · [内容核对](references/content-check.md) · [排版与印前检查](references/print.md)
+[技能入口](SKILL.md) · [索引与合订清单](references/manifest.md) · [Cheatsheet 制作](references/cheatsheet.md) · [资料搜集](references/course.md) · [提问与决策](references/decisions.md) · [选材与压缩](references/selection.md) · [按题验收](references/exam-checks.md) · [内容核对](references/content-check.md) · [排版与印前检查](references/print.md)
